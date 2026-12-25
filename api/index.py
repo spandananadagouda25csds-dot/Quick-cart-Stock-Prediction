@@ -4,12 +4,15 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 import joblib
-
+from fastapi.responses import FileResponse
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "quickcart_merged_dataset.csv"
 MODEL_PATH = ROOT / "models" / "quickcart_stockout_model.pkl"
 
 app = FastAPI(title="QuickCart Stockout Risk API", version="1.0.0")
+@app.get("/", include_in_schema=False)
+def dashboard():
+    return FileResponse(ROOT / "index.html")
 from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
