@@ -1,0 +1,5 @@
+fastapi==0.115.12
+pandas==2.2.3
+numpy==2.2.4
+scikit-learn==1.8.0
+joblib==1.4.2
